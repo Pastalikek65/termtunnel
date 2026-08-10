@@ -1,0 +1,13 @@
+# Project-scoped agent model policy: every subagent runs the same model as
+# the main session, at max reasoning effort. Overrides the user-level
+# modelRoles so this repo's behavior is pinned and reproducible.
+task:
+  agentModelOverrides:
+    task: opencode-zen/deepseek-v4-flash-free:max
+    scout: opencode-zen/deepseek-v4-flash-free:max
+    sonic: opencode-zen/deepseek-v4-flash-free:max
+    designer: opencode-zen/deepseek-v4-flash-free:max
+    reviewer: opencode-zen/deepseek-v4-flash-free:max
+    security-reviewer: opencode-zen/deepseek-v4-flash-free:max
+    librarian: opencode-zen/deepseek-v4-flash-free:max
+  maxEffort: max
