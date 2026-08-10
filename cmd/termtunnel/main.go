@@ -109,9 +109,19 @@ func runServe(args []string) {
 }
 
 func runConnect(args []string) {
+	// Go's flag parser stops at the first positional argument, so
+	// `connect <url> --local :0` would strand the flags. Hoist any leading
+	// positionals to the end: both `connect <url> [flags]` and
+	// `connect [flags] <url>` then parse correctly.
+	var pos []string
+	for len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		pos = append(pos, args[0])
+		args = args[1:]
+	}
+
 	fs := flag.NewFlagSet("connect", flag.ExitOnError)
 	local := fs.String("local", "127.0.0.1:8080", "local TCP listener address (use :0 for a free port)")
-	fs.Parse(args)
+	fs.Parse(append(args, pos...))
 	if fs.NArg() != 1 {
 		fmt.Fprintln(os.Stderr, "termtunnel: connect requires a tunnel URL")
 		fs.Usage()
