@@ -2,9 +2,9 @@
 
 Expose a local TCP/HTTP service to the internet through a peer-to-peer WebRTC DataChannel, with a relay server for signaling and a built-in TURN fallback when NAT traversal is impossible.
 
-[![Build](https://img.shields.io/github/actions/workflow/status/termtunnel/termtunnel/release.yml?branch=main&label=build)](https://github.com/termtunnel/termtunnel/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/Pastalikek65/termtunnel/release.yml?branch=main&label=build)](https://github.com/Pastalikek65/termtunnel/actions)
 [![Go Version](https://img.shields.io/badge/Go-1.24-blue)](https://go.dev/dl/)
-[![Release](https://img.shields.io/github/v/release/termtunnel/termtunnel?label=release)](https://github.com/termtunnel/termtunnel/releases)
+[![Release](https://img.shields.io/github/v/release/Pastalikek65/termtunnel?label=release)](https://github.com/Pastalikek65/termtunnel/releases)
 
 ## Features
 
